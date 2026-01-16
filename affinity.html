@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affinity Map - Dark Mode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --text-light: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            
+            /* Theme Colors */
+            --decathlon-blue: #0082c3;
+            --decathlon-glow: rgba(0, 130, 195, 0.3);
+            
+            --reliance-red: #e31e24;
+            --reliance-glow: rgba(227, 30, 36, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND MESH --- */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(0, 130, 195, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(227, 30, 36, 0.1) 0%, transparent 50%);
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            gap: 60px;
+        }
+
+        /* --- SECTIONS --- */
+        .store-section {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top colored bar for sections */
+        .store-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .decathlon-section::before { background: var(--decathlon-blue); box-shadow: 0 0 20px var(--decathlon-blue); }
+        .reliance-section::before { background: var(--reliance-red); box-shadow: 0 0 20px var(--reliance-red); }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .decathlon-section .section-title { color: var(--decathlon-blue); }
+        .reliance-section .section-title { color: var(--reliance-red); }
+
+        /* --- GRID & COLUMNS --- */
+        .affinity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            align-items: start;
+        }
+
+        .column {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .column h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.6);
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        /* --- CARDS --- */
+        .card {
+            background: rgba(255,255,255,0.07);
+            padding: 15px 15px 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            position: relative;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .decathlon-section .card { border-left-color: var(--decathlon-blue); }
+        .reliance-section .card { border-left-color: var(--reliance-red); }
+
+        .card:hover {
+            transform: translateX(5px);
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-mesh"></div>
+
+    <h1>User Research Affinity Map</h1>
+
+    <div class="container">
+
+        <div class="store-section decathlon-section">
+            <h2 class="section-title">Decathlon Experience</h2>
+            <div class="affinity-grid">
+                
+                <div class="column">
+                    <h3>Product Info</h3>
+                    <div class="card">Specs are helpful but dense</div>
+                    <div class="card">I want simpler comparisons</div>
+                    <div class="card">I read tags before deciding</div>
+                    <div class="card">Not all products explain use cases clearly</div>
+                </div>
+
+                <div class="column">
+                    <h3>Orientation</h3>
+                    <div class="card">The store feels big and open</div>
+                    <div class="card">Sports categories are not immediately clear</div>
+                    <div class="card">I need a moment to understand layout</div>
+                    <div class="card">It's slightly confusing initially</div>
+                </div>
+
+                <div class="column">
+                    <h3>Navigation</h3>
+                    <div class="card">Overhead signs help but are not always visible</div>
+                    <div class="card">Sometimes I take a wrong aisle</div>
+                    <div class="card">Sections merge into each other</div>
+                    <div class="card">Once familiar, I walk directly to my sport</div>
+                </div>
+
+                <div class="column">
+                    <h3>Product Discovery</h3>
+                    <div class="card">Too many similar products</div>
+                    <div class="card">Hard to decide between variants</div>
+                    <div class="card">Pricing and feature comparison takes time</div>
+                </div>
+
+                <div class="column">
+                    <h3>Trial Uncertainty</h3>
+                    <div class="card">I want to try equipment before buying</div>
+                    <div class="card">Demo areas are not clearly marked</div>
+                    <div class="card">I hesitate to test without guidance</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="store-section reliance-section">
+            <h2 class="section-title">Reliance Mart Experience</h2>
+            <div class="affinity-grid">
+
+                <div class="column">
+                    <h3>Navigation</h3>
+                    <div class="card">I have trouble finding items</div>
+                    <div class="card">Locating specific products</div>
+                    <div class="card">Time consuming for a new person</div>
+                    <div class="card">Section labels are not visible always</div>
+                    <div class="card">Difficulty in finding small items</div>
+                </div>
+
+                <div class="column">
+                    <h3>Checkout Bottlenecks</h3>
+                    <div class="card">Waiting in long line</div>
+                    <div class="card">Checkout line took time</div>
+                    <div class="card">Stressful billing experience</div>
+                    <div class="card">Very slow checkout</div>
+                </div>
+
+                <div class="column">
+                    <h3>Familiarity</h3>
+                    <div class="card">I visit twice every month</div>
+                    <div class="card">Quick with shopping</div>
+                    <div class="card">I am well known with what I want</div>
+                </div>
+
+                <div class="column">
+                    <h3>Physical Comfort</h3>
+                    <div class="card">Carts are helpful but difficult to handle</div>
+                    <div class="card">Layout is quite big</div>
+                    <div class="card">After browsing long, checkout feels tiring</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

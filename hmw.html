@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Might We? - MDM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --text-light: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent-indigo: #6366f1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- BACKGROUND MESH --- */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            text-align: center;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            gap: 30px;
+        }
+
+        /* --- QUESTION CARDS --- */
+        .hmw-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hmw-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tag {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #818cf8;
+            margin-bottom: 15px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .strategy-box {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 3px solid var(--accent-indigo);
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .strategy-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #c7d2fe;
+            margin-bottom: 5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .strategy-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-mesh"></div>
+
+    <h1>How Might We... ?</h1>
+
+    <div class="container">
+
+        <div class="hmw-card">
+            <span class="tag">Question 01</span>
+            <p class="question-text">
+                How might we improve in-store navigation in Reliance Mart and Decathlon so that customers can locate products quickly and move through the store with ease?
+            </p>
+            <div class="strategy-box">
+                <span class="strategy-label">Strategic Approach</span>
+                <p class="strategy-text">
+                    By understanding user movement patterns and navigation pain points, the experience can be improved through clearer wayfinding, intuitive store layouts, and better visibility of product categories.
+                </p>
+            </div>
+        </div>
+
+        <div class="hmw-card">
+            <span class="tag">Question 02</span>
+            <p class="question-text">
+                How might we help customers make confident purchase decisions by simplifying product information and comparisons inside the store?
+            </p>
+            <div class="strategy-box">
+                <span class="strategy-label">Strategic Approach</span>
+                <p class="strategy-text">
+                    Providing clear, easy-to-understand product details and value cues can support users in evaluating options efficiently, reducing cognitive load and uncertainty during product selection.
+                </p>
+            </div>
+        </div>
+
+        <div class="hmw-card">
+            <span class="tag">Question 03</span>
+            <p class="question-text">
+                How might we minimize waiting time and frustration during checkout while ensuring a smooth and reliable payment experience?
+            </p>
+            <div class="strategy-box">
+                <span class="strategy-label">Strategic Approach</span>
+                <p class="strategy-text">
+                    By addressing queue management and payment flow inefficiencies, the checkout experience can become faster and less stressful, especially during peak shopping hours.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
